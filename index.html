@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Celebra la Vida</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --gold: #f2c94c;
+  --rose: #ff6b9d;
+  --violet: #9b59b6;
+  --teal: #00d4aa;
+  --orange: #ff8c42;
+  --cream: #fff9f0;
+  --dark: #0d0a1a;
+}
+
+html, body {
+  width: 100vw; height: 100vh;
+  overflow: hidden;
+  background: var(--dark);
+  font-family: 'Georgia', serif;
+  cursor: none;
+}
+
+/* ═══════════════════════════════
+   CONFETTI CANVAS
+═══════════════════════════════ */
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* ═══════════════════════════════
+   SLIDES WRAPPER
+═══════════════════════════════ */
+.slides {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.slide.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ═══════════════════════════════
+   SLIDE 1 — HERO EXPLOSIÓN
+═══════════════════════════════ */
+.s1 {
+  background: radial-gradient(ellipse at 30% 50%, #3d0066 0%, #0d0a1a 60%),
+              radial-gradient(ellipse at 70% 50%, #660033 0%, transparent 60%);
+}
+
+.s1-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: float-particle linear infinite;
+}
+
+.s1-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 40px;
+}
+
+.s1-emoji-ring {
+  font-size: 60px;
+  margin-bottom: 24px;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  animation: ring-bounce 2s ease-in-out infinite;
+}
+
+.s1-eyebrow {
+  font-family: 'Arial', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+.s1-title {
+  font-size: clamp(80px, 12vw, 140px);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.9;
+  margin-bottom: 32px;
+  background: linear-gradient(135deg, #fff 0%, #f2c94c 40%, #ff6b9d 70%, #fff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: title-shimmer 4s linear infinite;
+  background-size: 200% auto;
+}
+
+.s1-subtitle {
+  font-family: 'Arial', sans-serif;
+  font-size: 24px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.75);
+  letter-spacing: 3px;
+  margin-bottom: 48px;
+}
+
+.s1-tagline {
+  font-size: 20px;
+  font-style: italic;
+  color: rgba(255,255,255,0.55);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ═══════════════════════════════
+   SLIDE 2 — QUÉ ES
+═══════════════════════════════ */
+.s2 {
+  background: linear-gradient(135deg, #0a1628 0%, #1a0a2e 50%, #0a2818 100%);
+}
+
+.s2-bg-text {
+  position: absolute;
+  font-size: 280px;
+  font-weight: 900;
+  font-style: italic;
+  color: rgba(255,255,255,0.02);
+  user-select: none;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+
+.s2-content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  padding: 60px 100px;
+  max-width: 1400px;
+}
+
+.s2-left {}
+
+.s2-label {
+  font-family: 'Arial', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 20px;
+}
+
+.s2-heading {
+  font-size: clamp(48px, 6vw, 80px);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.0;
+  color: white;
+  margin-bottom: 32px;
+}
+
+.s2-heading span { color: var(--gold); }
+
+.s2-body {
+  font-family: 'Arial', sans-serif;
+  font-size: 20px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.8;
+}
+
+.s2-body strong { color: var(--teal); font-weight: 700; }
+
+.s2-right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.s2-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-left: 4px solid var(--teal);
+  border-radius: 16px;
+  padding: 28px 32px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  backdrop-filter: blur(10px);
+  transform: translateX(60px);
+  opacity: 0;
+  transition: all 0.6s ease;
+}
+
+.slide.active .s2-card:nth-child(1) { transform: translateX(0); opacity: 1; transition-delay: 0.3s; }
+.slide.active .s2-card:nth-child(2) { transform: translateX(0); opacity: 1; transition-delay: 0.5s; border-color: var(--rose); }
+.slide.active .s2-card:nth-child(3) { transform: translateX(0); opacity: 1; transition-delay: 0.7s; border-color: var(--gold); }
+
+.s2-card-icon { font-size: 44px; flex-shrink: 0; }
+
+.s2-card-text {}
+.s2-card-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 4px;
+}
+.s2-card-desc {
+  font-family: 'Arial', sans-serif;
+  font-size: 14px;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.5;
+}
+
+/* ═══════════════════════════════
+   SLIDE 3 — PARA QUIÉN (FOTOS)
+═══════════════════════════════ */
+.s3 {
+  background: linear-gradient(160deg, #1a0a0a 0%, #2d0a2d 50%, #0a1a2d 100%);
+}
+
+.s3-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 60px 80px;
+}
+
+.s3-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.s3-label {
+  font-family: 'Arial', sans-serif;
+  font-size: 13px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 16px;
+}
+
+.s3-title {
+  font-size: clamp(44px, 5vw, 72px);
+  font-weight: 900;
+  font-style: italic;
+  color: white;
+  line-height: 1;
+}
+
+.s3-title span { color: var(--rose); }
+
+.s3-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.s3-item {
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  height: 340px;
+  transform: translateY(40px);
+  opacity: 0;
+  transition: all 0.7s ease;
+}
+
+.slide.active .s3-item:nth-child(1) { transform: translateY(0); opacity: 1; transition-delay: 0.2s; }
+.slide.active .s3-item:nth-child(2) { transform: translateY(0); opacity: 1; transition-delay: 0.35s; }
+.slide.active .s3-item:nth-child(3) { transform: translateY(0); opacity: 1; transition-delay: 0.5s; }
+.slide.active .s3-item:nth-child(4) { transform: translateY(0); opacity: 1; transition-delay: 0.65s; }
+
+.s3-item-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Unsplash photo backgrounds via CSS */
+.s3-photo-1 { background: url('https://images.unsplash.com/photo-1609220136736-443140cffec6?w=400&q=80') center/cover; }
+.s3-photo-2 { background: url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&q=80') center/cover; }
+.s3-photo-3 { background: url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=80') center/cover; }
+.s3-photo-4 { background: url('https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&q=80') center/cover; }
+
+.s3-item-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.2) 60%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px;
+}
+
+.s3-item-icon { font-size: 36px; margin-bottom: 8px; }
+.s3-item-title { font-size: 20px; font-weight: 700; color: white; margin-bottom: 4px; }
+.s3-item-sub {
+  font-family: 'Arial', sans-serif;
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.4;
+}
+
+/* Color accents per card */
+.s3-item:nth-child(1) .s3-item-overlay { background: linear-gradient(to top, rgba(255,107,157,0.85) 0%, transparent 70%); }
+.s3-item:nth-child(2) .s3-item-overlay { background: linear-gradient(to top, rgba(0,212,170,0.85) 0%, transparent 70%); }
+.s3-item:nth-child(3) .s3-item-overlay { background: linear-gradient(to top, rgba(242,201,76,0.85) 0%, transparent 70%); }
+.s3-item:nth-child(4) .s3-item-overlay { background: linear-gradient(to top, rgba(155,89,182,0.85) 0%, transparent 70%); }
+
+/* ═══════════════════════════════
+   SLIDE 4 — CÓMO FUNCIONA
+═══════════════════════════════ */
+.s4 {
+  background: linear-gradient(135deg, #0a1a0a 0%, #001a1a 50%, #1a0a1a 100%);
+}
+
+.s4-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 60px 80px;
+  text-align: center;
+}
+
+.s4-label {
+  font-family: 'Arial', sans-serif;
+  font-size: 13px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 16px;
+}
+
+.s4-title {
+  font-size: clamp(44px, 5vw, 72px);
+  font-weight: 900;
+  font-style: italic;
+  color: white;
+  margin-bottom: 64px;
+  line-height: 1;
+}
+
+.s4-title span { color: var(--orange); }
+
+.s4-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  position: relative;
+}
+
+.s4-steps::before {
+  content: '';
+  position: absolute;
+  top: 52px;
+  left: 15%;
+  right: 15%;
+  height: 2px;
+  background: linear-gradient(to right, var(--orange), var(--gold), var(--teal), var(--rose));
+}
+
+.s4-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  transform: translateY(50px);
+  opacity: 0;
+  transition: all 0.7s ease;
+}
+
+.slide.active .s4-step:nth-child(1) { transform: translateY(0); opacity: 1; transition-delay: 0.2s; }
+.slide.active .s4-step:nth-child(2) { transform: translateY(0); opacity: 1; transition-delay: 0.4s; }
+.slide.active .s4-step:nth-child(3) { transform: translateY(0); opacity: 1; transition-delay: 0.6s; }
+.slide.active .s4-step:nth-child(4) { transform: translateY(0); opacity: 1; transition-delay: 0.8s; }
+
+.s4-step-circle {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 0 40px rgba(255,255,255,0.15);
+}
+
+.s4-step:nth-child(1) .s4-step-circle { background: linear-gradient(135deg, #ff6b9d, #c0392b); }
+.s4-step:nth-child(2) .s4-step-circle { background: linear-gradient(135deg, #f2c94c, #e67e22); }
+.s4-step:nth-child(3) .s4-step-circle { background: linear-gradient(135deg, #00d4aa, #0099cc); }
+.s4-step:nth-child(4) .s4-step-circle { background: linear-gradient(135deg, #9b59b6, #6c3483); }
+
+.s4-step-num {
+  font-family: 'Arial', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+}
+
+.s4-step-name {
+  font-size: 22px;
+  font-weight: 700;
+  color: white;
+}
+
+.s4-step-desc {
+  font-family: 'Arial', sans-serif;
+  font-size: 15px;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.6;
+  max-width: 220px;
+}
+
+/* ═══════════════════════════════
+   SLIDE 5 — PAQUETES
+═══════════════════════════════ */
+.s5 {
+  background: radial-gradient(ellipse at 50% 100%, #1a0a00 0%, #0d0a1a 70%);
+}
+
+.s5-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 50px 80px;
+}
+
+.s5-header { text-align: center; margin-bottom: 48px; }
+
+.s5-label {
+  font-family: 'Arial', sans-serif;
+  font-size: 13px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.s5-title {
+  font-size: clamp(40px, 5vw, 68px);
+  font-weight: 900;
+  font-style: italic;
+  color: white;
+  line-height: 1;
+}
+
+.s5-title span { color: var(--gold); }
+
+.s5-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.s5-pkg {
+  border-radius: 24px;
+  padding: 40px 36px;
+  position: relative;
+  overflow: hidden;
+  transform: scale(0.85);
+  opacity: 0;
+  transition: all 0.7s ease;
+}
+
+.slide.active .s5-pkg:nth-child(1) { transform: scale(1); opacity: 1; transition-delay: 0.2s; }
+.slide.active .s5-pkg:nth-child(2) { transform: scale(1); opacity: 1; transition-delay: 0.4s; }
+.slide.active .s5-pkg:nth-child(3) { transform: scale(1); opacity: 1; transition-delay: 0.6s; }
+
+.s5-pkg-1 { background: linear-gradient(135deg, #1a2a3a, #0a1a2a); border: 1px solid rgba(0,212,170,0.3); }
+.s5-pkg-2 {
+  background: linear-gradient(135deg, #2d1a00, #1a0d00);
+  border: 2px solid var(--gold);
+  transform: scale(0.85) !important;
+}
+.slide.active .s5-pkg-2 { transform: scale(1.04) !important; }
+.s5-pkg-3 { background: linear-gradient(135deg, #1a0a2a, #0d0a1a); border: 1px solid rgba(155,89,182,0.3); }
+
+.s5-pkg-badge {
+  position: absolute;
+  top: 20px; right: 20px;
+  background: var(--gold);
+  color: #000;
+  font-family: 'Arial', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+
+.s5-pkg-icon { font-size: 52px; margin-bottom: 16px; }
+.s5-pkg-name { font-size: 28px; font-weight: 700; color: white; margin-bottom: 8px; }
+.s5-pkg-price {
+  font-size: 56px;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.s5-pkg-1 .s5-pkg-price { color: var(--teal); }
+.s5-pkg-2 .s5-pkg-price { color: var(--gold); }
+.s5-pkg-3 .s5-pkg-price { color: var(--violet); }
+
+.s5-pkg-desc {
+  font-family: 'Arial', sans-serif;
+  font-size: 15px;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.7;
+}
+
+/* ═══════════════════════════════
+   SLIDE 6 — CIERRE IMPACTO
+═══════════════════════════════ */
+.s6 {
+  background: radial-gradient(ellipse at 50% 50%, #2d0066 0%, #0d0a1a 70%);
+}
+
+.s6-burst {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.s6-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(242,201,76,0.15);
+  animation: ring-expand 4s ease-in-out infinite;
+}
+
+.s6-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 40px;
+}
+
+.s6-big-emoji {
+  font-size: 100px;
+  margin-bottom: 24px;
+  animation: big-bounce 1.5s ease-in-out infinite;
+  display: block;
+}
+
+.s6-title {
+  font-size: clamp(60px, 10vw, 120px);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.95;
+  margin-bottom: 32px;
+  background: linear-gradient(135deg, #f2c94c 0%, #ff6b9d 40%, #00d4aa 70%, #f2c94c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 300% auto;
+  animation: title-shimmer 3s linear infinite;
+}
+
+.s6-sub {
+  font-family: 'Arial', sans-serif;
+  font-size: 22px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.65);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 48px;
+}
+
+.s6-contacts {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.s6-contact-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.s6-contact-icon { font-size: 28px; }
+
+.s6-contact-label {
+  font-family: 'Arial', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.s6-contact-value {
+  font-family: 'Arial', sans-serif;
+  font-size: 18px;
+  color: white;
+  font-weight: 500;
+}
+
+/* ═══════════════════════════════
+   PROGRESS BAR
+═══════════════════════════════ */
+#pres-ui {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 9999;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(20px);
+}
+
+#pb-fill {
+  height: 4px;
+  width: 0%;
+  background: linear-gradient(to right, #ff6b9d, #f2c94c, #00d4aa, #9b59b6);
+  background-size: 200% auto;
+  animation: title-shimmer 2s linear infinite;
+}
+
+#pb-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 12px 40px;
+}
+
+#pb-dots { display: flex; gap: 8px; align-items: center; }
+
+.pb-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.pb-dot.active { background: var(--gold); transform: scale(1.6); }
+
+#pb-controls { display: flex; gap: 10px; align-items: center; }
+
+#pb-controls button {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.7);
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 11px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+#pb-controls button:hover { background: rgba(242,201,76,0.15); border-color: var(--gold); color: var(--gold); }
+#pb-pause { width: 44px !important; height: 44px !important; font-size: 14px !important; }
+
+#pb-hint {
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  color: rgba(255,255,255,0.2);
+  font-family: Arial, sans-serif;
+}
+
+#slide-counter {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 2px;
+}
+
+/* ═══════════════════════════════
+   KEYFRAMES
+═══════════════════════════════ */
+@keyframes float-particle {
+  0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+}
+
+@keyframes ring-bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+@keyframes big-bounce {
+  0%, 100% { transform: scale(1) rotate(-3deg); }
+  50%       { transform: scale(1.1) rotate(3deg); }
+}
+
+@keyframes title-shimmer {
+  0%   { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 1; text-shadow: 0 0 20px rgba(242,201,76,0.5); }
+  50%       { opacity: 0.7; text-shadow: 0 0 40px rgba(242,201,76,0.9); }
+}
+
+@keyframes ring-expand {
+  0%   { transform: scale(0.5); opacity: 0.4; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+body { padding-bottom: 72px; }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<div class="slides">
+
+  <!-- SLIDE 1: HERO -->
+  <div class="slide s1 active" data-pause="6000">
+    <div class="s1-particles" id="particles"></div>
+    <div class="s1-content">
+      <div class="s1-emoji-ring">🌸 🎉 ✨ 🌺 🎊</div>
+      <p class="s1-eyebrow">✦ Bucaramanga, Colombia ✦</p>
+      <h1 class="s1-title">Celebra<br>la Vida</h1>
+      <p class="s1-subtitle">Ceremonias de Legado · En Vida</p>
+      <p class="s1-tagline">"Celebra tu legado mientras puedes disfrutarlo"</p>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: QUÉ ES -->
+  <div class="slide s2" data-pause="7000">
+    <div class="s2-bg-text">VIDA</div>
+    <div class="s2-content">
+      <div class="s2-left">
+        <p class="s2-label">✦ ¿Qué es?</p>
+        <h2 class="s2-heading">Tu legado<br><span>celebrado</span><br>en vida</h2>
+        <p class="s2-body">
+          Organizamos <strong>ceremonias únicas</strong> donde eres el protagonista. Escucha los discursos, recibe el cariño y cierra ciclos mientras aún estás aquí para disfrutarlo.
+        </p>
+      </div>
+      <div class="s2-right">
+        <div class="s2-card">
+          <span class="s2-card-icon">💛</span>
+          <div class="s2-card-text">
+            <div class="s2-card-title">Vacío emocional real</div>
+            <div class="s2-card-desc">Nadie hace esto. Tú serás el primero en vivirlo.</div>
+          </div>
+        </div>
+        <div class="s2-card">
+          <span class="s2-card-icon">🏆</span>
+          <div class="s2-card-text">
+            <div class="s2-card-title">Sin competencia directa</div>
+            <div class="s2-card-desc">Un mercado completamente nuevo y sin explorar.</div>
+          </div>
+        </div>
+        <div class="s2-card">
+          <span class="s2-card-icon">📣</span>
+          <div class="s2-card-text">
+            <div class="s2-card-title">ROI 300% primer año</div>
+            <div class="s2-card-desc">Alto valor percibido · Marketing viral garantizado.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: PARA QUIÉN -->
+  <div class="slide s3" data-pause="7000">
+    <div class="s3-content">
+      <div class="s3-header">
+        <p class="s3-label">✦ Mercado Objetivo</p>
+        <h2 class="s3-title">¿Para quién es <span>Celebra la Vida?</span></h2>
+      </div>
+      <div class="s3-grid">
+        <div class="s3-item">
+          <div class="s3-photo-1" style="width:100%;height:100%;"></div>
+          <div class="s3-item-overlay">
+            <span class="s3-item-icon">👴</span>
+            <div class="s3-item-title">Mayores de 60</div>
+            <div class="s3-item-sub">Personas que quieren cerrar ciclos y escuchar a sus seres queridos</div>
+          </div>
+        </div>
+        <div class="s3-item">
+          <div class="s3-photo-2" style="width:100%;height:100%;"></div>
+          <div class="s3-item-overlay">
+            <span class="s3-item-icon">🏥</span>
+            <div class="s3-item-title">Enfermos terminales</div>
+            <div class="s3-item-sub">Quienes desean despedirse con conciencia y dignidad</div>
+          </div>
+        </div>
+        <div class="s3-item">
+          <div class="s3-photo-3" style="width:100%;height:100%;"></div>
+          <div class="s3-item-overlay">
+            <span class="s3-item-icon">🔄</span>
+            <div class="s3-item-title">Cambios radicales</div>
+            <div class="s3-item-sub">Personas que emigran o reinician su vida con intención</div>
+          </div>
+        </div>
+        <div class="s3-item">
+          <div class="s3-photo-4" style="width:100%;height:100%;"></div>
+          <div class="s3-item-overlay">
+            <span class="s3-item-icon">💼</span>
+            <div class="s3-item-title">Ejecutivos retirados</div>
+            <div class="s3-item-sub">Líderes que cierran una etapa y celebran su legado</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: CÓMO FUNCIONA -->
+  <div class="slide s4" data-pause="7000">
+    <div class="s4-content">
+      <p class="s4-label">✦ El Proceso</p>
+      <h2 class="s4-title">¿Cómo <span>funciona?</span></h2>
+      <div class="s4-steps">
+        <div class="s4-step">
+          <div class="s4-step-circle">🗣️</div>
+          <div class="s4-step-num">Paso 01</div>
+          <div class="s4-step-name">Primera consulta</div>
+          <div class="s4-step-desc">Conversamos sobre tu historia y quiénes quieres que estén.</div>
+        </div>
+        <div class="s4-step">
+          <div class="s4-step-circle">✏️</div>
+          <div class="s4-step-num">Paso 02</div>
+          <div class="s4-step-name">Diseño único</div>
+          <div class="s4-step-desc">Creamos una ceremonia basada en tu vida y tus valores.</div>
+        </div>
+        <div class="s4-step">
+          <div class="s4-step-circle">🎊</div>
+          <div class="s4-step-num">Paso 03</div>
+          <div class="s4-step-name">Tu día especial</div>
+          <div class="s4-step-desc">Nosotros nos encargamos de todo. Tú solo disfruta.</div>
+        </div>
+        <div class="s4-step">
+          <div class="s4-step-circle">🎬</div>
+          <div class="s4-step-num">Paso 04</div>
+          <div class="s4-step-name">Tu legado guardado</div>
+          <div class="s4-step-desc">Video, libro de mensajes y recuerdos para siempre.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: PAQUETES -->
+  <div class="slide s5" data-pause="7000">
+    <div class="s5-content">
+      <div class="s5-header">
+        <p class="s5-label">✦ Modelo de Negocio</p>
+        <h2 class="s5-title">Nuestros <span>Paquetes</span></h2>
+      </div>
+      <div class="s5-grid">
+        <div class="s5-pkg s5-pkg-1">
+          <div class="s5-pkg-icon">🎁</div>
+          <div class="s5-pkg-name">Básico</div>
+          <div class="s5-pkg-price">$500</div>
+          <div class="s5-pkg-desc">Hasta 20 personas · 2 horas<br>Video recuerdo incluido</div>
+        </div>
+        <div class="s5-pkg s5-pkg-2">
+          <div class="s5-pkg-badge">⭐ Más Popular</div>
+          <div class="s5-pkg-icon">👑</div>
+          <div class="s5-pkg-name">Premium</div>
+          <div class="s5-pkg-price">$2,000</div>
+          <div class="s5-pkg-desc">Hasta 50 personas · 4 horas<br>Video + Libro de legado</div>
+        </div>
+        <div class="s5-pkg s5-pkg-3">
+          <div class="s5-pkg-icon">💎</div>
+          <div class="s5-pkg-name">Luxury</div>
+          <div class="s5-pkg-price">$5,000+</div>
+          <div class="s5-pkg-desc">Evento completo · Producción de lujo<br>Sin límite de invitados</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: CIERRE -->
+  <div class="slide s6" data-pause="6000">
+    <div class="s6-burst">
+      <div class="s6-ring" style="width:300px;height:300px;animation-delay:0s;"></div>
+      <div class="s6-ring" style="width:300px;height:300px;animation-delay:1.3s;"></div>
+      <div class="s6-ring" style="width:300px;height:300px;animation-delay:2.6s;"></div>
+    </div>
+    <div class="s6-content">
+      <span class="s6-big-emoji">🌸</span>
+      <h2 class="s6-title">Celebra<br>la Vida</h2>
+      <p class="s6-sub">Ceremonias de legado · En vida</p>
+      <div class="s6-contacts">
+        <div class="s6-contact-item">
+          <span class="s6-contact-icon">📞</span>
+          <span class="s6-contact-label">Teléfono</span>
+          <span class="s6-contact-value">+57 (1) 123-4567</span>
+        </div>
+        <div class="s6-contact-item">
+          <span class="s6-contact-icon">📧</span>
+          <span class="s6-contact-label">Correo</span>
+          <span class="s6-contact-value">hola@celebralavida.com</span>
+        </div>
+        <div class="s6-contact-item">
+          <span class="s6-contact-icon">📸</span>
+          <span class="s6-contact-label">Instagram</span>
+          <span class="s6-contact-value">@celebralavida</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /slides -->
+
+<!-- CONTROLS -->
+<div id="pres-ui">
+  <div id="pb-fill"></div>
+  <div id="pb-inner">
+    <div id="pb-dots"></div>
+    <div id="pb-controls">
+      <button id="pb-prev">&#9664;</button>
+      <button id="pb-pause">&#10074;&#10074;</button>
+      <button id="pb-next">&#9654;</button>
+    </div>
+    <div id="slide-counter">1 / 6</div>
+    <div id="pb-hint">ESPACIO pausar &nbsp;·&nbsp; ← → navegar &nbsp;·&nbsp; F11 pantalla completa</div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════
+// FLOATING PARTICLES
+// ══════════════════════════════════
+const pContainer = document.getElementById('particles');
+const colors = ['#f2c94c','#ff6b9d','#00d4aa','#9b59b6','#ff8c42','#ffffff'];
+for (let i = 0; i < 30; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const size = Math.random() * 8 + 3;
+  p.style.cssText = `
+    width:${size}px; height:${size}px;
+    left:${Math.random()*100}%;
+    background:${colors[Math.floor(Math.random()*colors.length)]};
+    opacity:${Math.random()*0.6+0.2};
+    animation-duration:${Math.random()*12+8}s;
+    animation-delay:${Math.random()*10}s;
+  `;
+  pContainer.appendChild(p);
+}
+
+// ══════════════════════════════════
+// CONFETTI
+// ══════════════════════════════════
+const canvas = document.getElementById('confetti-canvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const confetti = [];
+const confettiColors = ['#f2c94c','#ff6b9d','#00d4aa','#9b59b6','#ff8c42','#ffffff','#ff4444'];
+
+class Confetto {
+  constructor() { this.reset(true); }
+  reset(initial = false) {
+    this.x = Math.random() * canvas.width;
+    this.y = initial ? Math.random() * canvas.height - canvas.height : -20;
+    this.w = Math.random() * 12 + 4;
+    this.h = Math.random() * 6 + 2;
+    this.color = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+    this.speed = Math.random() * 2 + 1;
+    this.angle = Math.random() * 360;
+    this.spin = (Math.random() - 0.5) * 4;
+    this.drift = (Math.random() - 0.5) * 1.5;
+    this.opacity = Math.random() * 0.8 + 0.2;
+  }
+  update() {
+    this.y += this.speed;
+    this.x += this.drift;
+    this.angle += this.spin;
+    if (this.y > canvas.height + 20) this.reset();
+  }
+  draw() {
+    ctx.save();
+    ctx.translate(this.x, this.y);
+    ctx.rotate((this.angle * Math.PI) / 180);
+    ctx.globalAlpha = this.opacity;
+    ctx.fillStyle = this.color;
+    ctx.fillRect(-this.w / 2, -this.h / 2, this.w, this.h);
+    ctx.restore();
+  }
+}
+
+for (let i = 0; i < 120; i++) confetti.push(new Confetto());
+
+function animateConfetti() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  confetti.forEach(c => { c.update(); c.draw(); });
+  requestAnimationFrame(animateConfetti);
+}
+animateConfetti();
+
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+// ══════════════════════════════════
+// SLIDE ENGINE
+// ══════════════════════════════════
+const slides = Array.from(document.querySelectorAll('.slide'));
+const pauses = slides.map(s => parseInt(s.dataset.pause) || 6000);
+let current = 0;
+let timer = null;
+let isPaused = false;
+
+// Build dots
+const dotsEl = document.getElementById('pb-dots');
+slides.forEach((_, i) => {
+  const d = document.createElement('span');
+  d.className = 'pb-dot' + (i === 0 ? ' active' : '');
+  d.addEventListener('click', () => goTo(i));
+  dotsEl.appendChild(d);
+});
+
+function updateDots(i) {
+  document.querySelectorAll('.pb-dot').forEach((d, idx) => d.classList.toggle('active', idx === i));
+  document.getElementById('slide-counter').textContent = `${i + 1} / ${slides.length}`;
+}
+
+function fillBar(duration) {
+  const fill = document.getElementById('pb-fill');
+  fill.style.transition = 'none';
+  fill.style.width = '0%';
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    fill.style.transition = `width ${duration}ms linear`;
+    fill.style.width = '100%';
+  }));
+}
+
+function goTo(index) {
+  slides[current].classList.remove('active');
+  current = (index + slides.length) % slides.length;
+  slides[current].classList.add('active');
+  updateDots(current);
+  fillBar(pauses[current]);
+  clearTimeout(timer);
+  if (!isPaused) scheduleNext(pauses[current]);
+}
+
+function scheduleNext(delay) {
+  timer = setTimeout(() => goTo(current + 1), delay);
+}
+
+// Controls
+document.getElementById('pb-prev').addEventListener('click', () => goTo(current - 1));
+document.getElementById('pb-next').addEventListener('click', () => goTo(current + 1));
+
+document.getElementById('pb-pause').addEventListener('click', () => {
+  isPaused = !isPaused;
+  const btn = document.getElementById('pb-pause');
+  if (isPaused) {
+    clearTimeout(timer);
+    btn.innerHTML = '&#9654;';
+    document.getElementById('pb-fill').style.transition = 'none';
+  } else {
+    btn.innerHTML = '&#10074;&#10074;';
+    scheduleNext(pauses[current]);
+    fillBar(pauses[current]);
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goTo(current + 1);
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') goTo(current - 1);
+  else if (e.key === ' ') { e.preventDefault(); document.getElementById('pb-pause').click(); }
+});
+
+// Start
+setTimeout(() => {
+  goTo(0);
+}, 1500);
+</script>
+</body>
+</html>
